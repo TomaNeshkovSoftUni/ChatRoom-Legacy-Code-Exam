@@ -10,11 +10,11 @@ namespace ChatRoom.Tests.Common
 {
     public class TestDb
     {
-        private string uniqueDbName;
+        private readonly string uniqueDbName;
 
         public TestDb()
         {
-            this.uniqueDbName = $"ChatRoom-TestDb-{DateTime.Now.Ticks}";
+            this.uniqueDbName = $"ChatRoom-TestDb-{Guid.NewGuid():N}";
             this.SeedDatabase();
         }
 

@@ -1,8 +1,8 @@
 # ChatRoom Legacy Code Exam
 
-Starter project for a Software Engineering exam on maintaining legacy code.
-The source is taken from the supplied SoftUni exam skeleton. This repository
-contains the starting point, not a completed solution.
+Solution for a Software Engineering exam on maintaining legacy code, based on
+the supplied SoftUni exam skeleton. It targets .NET 10 and includes an async
+service layer and InMemory-backed tests.
 
 Read the [exam instructions](docs/05.Working-with-Legacy-Code-Exam.docx).
 
@@ -13,27 +13,29 @@ Read the [exam instructions](docs/05.Working-with-Legacy-Code-Exam.docx).
 2. Clone your fork to your computer and open `ChatRoom.sln`.
 3. Keep your changes in your own repository and submit its GitHub URL.
 
-## Starting point and environment
+## Student information
 
-- The five projects currently target **.NET 6**. Upgrading all of them to
-  **.NET 10 LTS** is part of the exam and has not been done for you.
-- Install the .NET 10 SDK and an IDE that supports it, or use the .NET CLI.
-- The web application uses SQL Server. Its default connection string targets
-  SQL Server Express LocalDB on Windows; configure a local SQL Server instance
-  if you use a different environment.
-- Tests have an Entity Framework Core InMemory setup in
-  `ChatRoom.Tests.Common`. They must not require a running SQL Server instance.
-- Service interfaces, service implementations and test bodies are incomplete.
-  Some service files refer to model namespaces that are not yet present.
-  Completing the model organization, project references and namespaces is
-  part of extracting the service layer.
-- The initial Entity Framework Core package versions are inconsistent between
-  projects. Align compatible versions during the upgrade.
-- Make database operations asynchronous where appropriate and complete the
-  room-owner functionality for adding and removing members.
+- Name: **Тома Нешков**
+- Class: **12 В.**
 
-After completing the required upgrade and project changes, verify from the
-solution directory:
+## Requirements and local database setup
+
+- Install the **.NET 10 SDK**. All solution projects target `net10.0`.
+- The web application uses SQL Server. On Windows, install SQL Server Express
+  LocalDB; the default connection string in
+  `ChatRoom.WebApp/appsettings.json` points to `(localdb)\mssqllocaldb` and the
+  `ChatRoom` database.
+- On first application startup, Entity Framework creates the database and
+  applies the configured seed data. Ensure LocalDB is installed and available
+  to your Windows account. To use another SQL Server instance, update
+  `ConnectionStrings:DefaultConnection` in `appsettings.json` (or override it
+  with ASP.NET Core configuration).
+- Automated tests use a unique EF Core InMemory database per test. They do not
+  connect to SQL Server.
+
+## Build, test, and run
+
+Run these commands from the solution root:
 
 ```text
 dotnet restore ChatRoom.sln
@@ -42,18 +44,17 @@ dotnet test ChatRoom.sln
 dotnet run --project ChatRoom.WebApp
 ```
 
-Use the development URL printed by the application. The supplied launch
-profile uses `https://localhost:13369` and `http://localhost:13370`.
+The launch profile serves the application at `https://localhost:13369` and
+`http://localhost:13370`.
 
 ## Application overview
 
 ChatRoom provides registration, login, chat rooms, room membership and messages.
-The existing controllers contain database operations and business logic that
-must be extracted into services. The exam also requires completing room-owner
-actions for adding and removing members.
+Controllers delegate database operations to the asynchronous room, message and
+membership services. Room owners can create, edit and delete rooms, and manage
+room membership. The automated test suite uses EF Core InMemory databases.
 
-The supplied seed contains these demonstration accounts, with the username
-also used as the password:
+Seeded demonstration accounts use the username as the password:
 
 | Username | Password |
 | --- | --- |
@@ -63,13 +64,8 @@ also used as the password:
 
 ## Submission
 
-Submit the URL of your own GitHub repository containing the complete solution,
-implemented tests and updated README. Include your name and class, required
-SDK version, local database setup, run/test instructions and a short description
-of your changes in the README. Ensure the teacher can access the repository.
-
-Do not commit build outputs, IDE caches, database files or personal credentials.
-Passing empty test methods does not meet the testing requirement.
+Submit the URL of your GitHub repository and ensure the teacher has access. Do
+not commit build outputs, IDE caches, database files or personal credentials.
 
 ## Source
 

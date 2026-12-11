@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net6.0</TargetFramework>
+	  <TargetFramework>net10.0</TargetFramework>
 	  <IsPackable>false</IsPackable>
   </PropertyGroup>
 
@@ -12,11 +12,13 @@
     <PackageReference Include="NUnit3TestAdapter" Version="4.2.1" />
     <PackageReference Include="NUnit.Analyzers" Version="3.3.0" />
     <PackageReference Include="coverlet.collector" Version="3.1.2" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\ChatRoom.Tests.Common\ChatRoom.Tests.Common.csproj" />
-    <ProjectReference Include="..\ChatRoom.WebApp\ChatRoom.WebApp.csproj" />
+      <ProjectReference Include="..\ChatRoom.Tests.Common\ChatRoom.Tests.Common.csproj" />
+      <ProjectReference Include="..\ChatRoom.Services\ChatRoom.Services.csproj" />
+      <ProjectReference Include="..\ChatRoom.Data\ChatRoom.Data.csproj" />
   </ItemGroup>
 
 </Project>

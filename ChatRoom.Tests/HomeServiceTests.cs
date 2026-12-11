@@ -1,10 +1,8 @@
-﻿using System.Collections.Generic;
-using System.Security.Claims;
+﻿using System.Linq;
 using System.Threading.Tasks;
 
-using ChatRoom.Data;
-
-using Microsoft.EntityFrameworkCore;
+using ChatRoom.Services;
+using ChatRoom.Services.Contracts;
 
 using NUnit.Framework;
 
@@ -13,17 +11,34 @@ namespace ChatRoom.Tests
     [TestFixture]
     public class HomeServiceTests : UnitTestsBase
     {
-        //private IHomeService homeService;
+        private IRoomService roomService;
 
         [SetUp]
         public void SetUp()
         {
-            //this.homeService = new HomeService(this.dbContext);
+            this.roomService = new RoomService(this.dbContext);
         }
 
         [Test]
-        public async Task Test_GetUserRooms_ReturnsCorrectChatRooms()
+        public async Task GetUserRoomsAsync_ReturnsOnlyRoomsTheUserBelongsTo()
         {
+            var rooms = await this.roomService.GetUserRoomsAsync(this.testDb.GuestUser.Id);
+
+            Assert.That(rooms.Select(room => room.Id), Is.EquivalentTo(new[]
+            {
+                this.testDb.LondonChatRoom.Id,
+                this.testDb.UniChatRoom.Id
+            }));
+            Assert.That(rooms.Single(room => room.Id == this.testDb.LondonChatRoom.Id).Name,
+                Is.EqualTo(this.testDb.LondonChatRoom.Name));
+        }
+
+        [Test]
+        public async Task GetUserRoomsAsync_WhenUserHasNoMemberships_ReturnsEmptyList()
+        {
+            var rooms = await this.roomService.GetUserRoomsAsync(this.testDb.UserMaria.Id);
+
+            Assert.That(rooms, Is.Empty);
         }
     }
 }
